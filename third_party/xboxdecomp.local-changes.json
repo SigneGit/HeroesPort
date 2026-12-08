@@ -111,6 +111,30 @@
       "patch": "patches/xboxdecomp-controller-ports.patch",
       "purpose": "Detect physical controllers independently of Xbox ports and route input and vibration by Start order or manual assignment.",
       "patchSha256": "8013d2f02b15a9e52219dfdd5025777cb67e21ac81b0baaf7eba1600c6550c27"
+    },
+    {
+      "path": "runtime/kernel/crypto.cpp",
+      "baseSha256": "9f9f8e93dc2032b5dfb18e5a54836504206885b94d899b25e0b8e4fc3606cebf",
+      "patchedSha256": "ec0177332c9c97cd864d0767bce6e09af563f5d102df75966193b51f4fbb48ed",
+      "patch": "patches/xboxdecomp-title-signature.patch",
+      "patchSha256": "6f781d3f202af8a8a9fd5c30aaf38cae84bfe908b87433a09822e177223af038",
+      "purpose": "Initialize the retail per-title save signature key from the supplied XBE certificate. Keep standard HMAC validation intact."
+    },
+    {
+      "path": "runtime/kernel/crypto.h",
+      "baseSha256": "bcac3446bf5c878b45a9284f2db36a06905f18b82d99d56670c1598a7b453a19",
+      "patchedSha256": "b4f8ef70b89ac2bbd9347820c4ea016974ba9709ec4ce87e517a832f9441fb04",
+      "patch": "patches/xboxdecomp-title-signature.patch",
+      "patchSha256": "6f781d3f202af8a8a9fd5c30aaf38cae84bfe908b87433a09822e177223af038",
+      "purpose": "Initialize the retail per-title save signature key from the supplied XBE certificate. Keep standard HMAC validation intact."
+    },
+    {
+      "path": "runtime/kernel/xboxkrnl.cpp",
+      "baseSha256": "e5d2867b3c090e42b02b996b33a211854057c33409ebe7788499b888f89e74d1",
+      "patchedSha256": "46c4566ef9e9b423445363c34aa7bb7cd48744204f8abc3fc349f12b478d42df",
+      "patch": "patches/xboxdecomp-title-signature.patch",
+      "patchSha256": "6f781d3f202af8a8a9fd5c30aaf38cae84bfe908b87433a09822e177223af038",
+      "purpose": "Initialize the retail per-title save signature key from the supplied XBE certificate. Keep standard HMAC validation intact."
     }
   ],
   "additions": [

@@ -24,3 +24,7 @@
 *.7z
 *.tgz
 
+
+*.qcow2
+*.qcow
+**/save-backups/

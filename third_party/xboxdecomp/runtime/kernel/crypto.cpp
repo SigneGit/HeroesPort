@@ -108,6 +108,18 @@ void Hmac(const uint8_t* key, size_t key_len, const uint8_t* a, size_t a_len, co
     ShaFinal(&s, digest);
 }
 
+void DeriveTitleSignatureKey(const uint8_t certificate_key[16], uint8_t title_key[16]) {
+    // Documented Xbox retail certificate-key derivation; this is the shared
+    // platform save-signing constant, not a console-specific EEPROM/HD key.
+    constexpr uint8_t certificate_master[16] = {
+        0x5C, 0x07, 0x33, 0xAE, 0x04, 0x01, 0xF7, 0xE8,
+        0xBA, 0x79, 0x93, 0xFD, 0xCD, 0x2F, 0x1F, 0xE0
+    };
+    uint8_t digest[20];
+    Hmac(certificate_master, sizeof(certificate_master), certificate_key, 16, nullptr, 0, digest);
+    std::memcpy(title_key, digest, 16);
+}
+
 void Rc4Key(void* ks, const uint8_t* key, size_t len) {
     auto* s = static_cast<uint8_t*>(ks);
     for (int i = 0; i < 256; i++) s[i] = uint8_t(i);

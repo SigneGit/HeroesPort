@@ -1,6 +1,6 @@
 {
   "name": "dd-heroes-pc",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "description": "User-supplied Xbox disc import and analysis tools for a Dungeons & Dragons: Heroes PC recompilation research project",
   "type": "module",
@@ -11,7 +11,7 @@
     "release:check": "node tools/check-public-source.mjs",
     "release:package": "node tools/package-release.mjs",
     "release:verify": "node tools/check-release.mjs release",
-    "test": "node --test tests/formats.test.mjs tests/native-migration.test.mjs",
+    "test": "node --test tests/formats.test.mjs tests/native-migration.test.mjs tests/xemu-saves.test.mjs",
     "inspect": "node tools/heroes.mjs inspect",
     "import": "node tools/heroes.mjs import",
     "native:deps": "node tools/setup-native-deps.mjs",

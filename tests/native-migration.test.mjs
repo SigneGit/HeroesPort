@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync,mkdtempSync,writeFileSync,rmSync,readdirSync} from 'node:fs';
 import {tmpdir} from 'node:os';
-import {join} from 'node:path';
+import {join,dirname} from 'node:path';
 import {createHash} from 'node:crypto';
 import {spawnSync} from 'node:child_process';
 import {root} from '../tools/game-image.mjs';
@@ -96,4 +96,21 @@ test('active mapping rejects heuristic guesses and promotes reviewed graphics en
   for(const type of ['symbols','data'])for(const [name,fact]of Object.entries(review[type]))assert.equal(profile[type][name],fact.address,name);
   assert.equal(profile.symbols.XMountUtilityDrive,0x58957);
   assert.equal(profile.symbols.XInputGetCapabilities,0x291774);
+});
+
+const signatureCompiler=process.env.HEROES_CXX??'C:/msys64/mingw64/bin/g++.exe';
+test('retail title signature derivation matches the documented native test vector',{skip:!existsSync(signatureCompiler)},()=>{
+  const directory=mkdtempSync(join(tmpdir(),'heroes-signature-test-'));try{
+    const sdk=join(root,'third_party/xboxdecomp/runtime'),exe=join(directory,'signature.exe');
+    const build=spawnSync(signatureCompiler,['-std=c++20','-O2','-static','-I',sdk,join(root,'tests/native/title_signature.cpp'),join(sdk,'kernel/crypto.cpp'),'-o',exe],{encoding:'utf8',env:{...process.env,PATH:dirname(signatureCompiler)+';'+process.env.PATH}});
+    assert.equal(build.status,0,build.stdout+build.stderr);const run=spawnSync(exe,[],{encoding:'utf8'});assert.equal(run.status,0,run.stdout+run.stderr);
+  }finally{rmSync(directory,{recursive:true,force:true});}
+});
+
+test('legacy PC saves migrate without an Xemu import and retain verified backups',{skip:!existsSync(signatureCompiler)},()=>{
+  const directory=mkdtempSync(join(tmpdir(),'heroes-save-migration-'));try{
+    const sdk=join(root,'third_party/xboxdecomp/runtime'),common=join(root,'native/src/common'),exe=join(directory,'migration.exe');
+    const build=spawnSync(signatureCompiler,['-std=c++20','-O2','-static','-I',sdk,'-I',common,join(root,'tests/native/save_migration.cpp'),join(common,'save_migration.cpp'),join(sdk,'kernel/crypto.cpp'),'-o',exe],{encoding:'utf8',env:{...process.env,PATH:dirname(signatureCompiler)+';'+process.env.PATH}});
+    assert.equal(build.status,0,build.stdout+build.stderr);const run=spawnSync(exe,[directory],{encoding:'utf8'});assert.equal(run.status,0,run.stdout+run.stderr);
+  }finally{rmSync(directory,{recursive:true,force:true});}
 });

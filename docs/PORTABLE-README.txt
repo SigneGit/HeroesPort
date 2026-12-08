@@ -1,4 +1,4 @@
-Dungeons & Dragons: Heroes - PC release v0.3.0
+Dungeons & Dragons: Heroes - PC release v0.4.0
 
 Extract the ENTIRE release folder to a writable location on a Windows x64 PC
 with DirectX 12 support. Run HeroesLauncher.exe.
@@ -30,6 +30,22 @@ Keep this folder together. It can be moved after closing the game and launcher.
 An imported game does not need the ISO connected for subsequent launches.
 If preparation fails, see logs/prepare.log and retry Prepare game. Existing
 imports and saves are retained. Incomplete or modified imports are rejected.
+
+The launcher has a Save Manager tab for Xemu QCOW2 HDD images.
+Close both Xemu and Heroes before selecting an image. Inspect saves lists the
+Heroes title files on both the PC and the image. Import to PC merges the title's
+UDATA and TDATA files into hdd/E, replacing matching files after backing up the
+previous title directories in save-backups/. Export to new HDD creates a new
+standalone QCOW2 file based on the selected image, merging PC save files into it;
+select that new HDD in Xemu afterward. The original HDD is never modified.
+Standard standalone 64 KiB QCOW2 v2/v3 images with the retail Xbox partition
+layout are supported. Compressed images, backing files, snapshots and custom
+partition layouts are not supported. Allow sufficient disk space for the copy.
+Older PC saves signed by the previous release are upgraded automatically on game
+startup, after validating the legacy signature and retaining a backup in
+save-backups/. No Xemu image is needed for this migration.
+Data is transferred byte-for-byte; in-game save loading is not guaranteed if
+regional versions or console-specific save signatures are incompatible.
 
 The launcher offers Skip boot videos (off by default). F11 opens PC options.
 Enter is Start, arrows navigate, Space confirms, Backspace goes back, WASD moves.

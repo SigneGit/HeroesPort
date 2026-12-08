@@ -96,6 +96,19 @@ void InitKernelData() {
     PutAnsi(DataAddress(42), "0000000000000000");
     W32(DataAddress(40), 3);
     W32(DataAddress(356), 0);
+    // The original kernel initializes ordinal 325 before the game's XAPI
+    // save-signature code is used. A zero key rejects valid Xbox saves.
+    if (g_image) {
+        const int64_t cert = g_image->Offset(g_image->cert);
+        if (cert >= 0 && uint64_t(cert) + 0xD0 <= g_image->file.size() &&
+            g_image->U32(uint32_t(cert)) >= 0xD0) {
+            crypto::DeriveTitleSignatureKey(g_image->file.data() + cert + 0xC0,
+                static_cast<uint8_t*>(HostPtr(DataAddress(325))));
+            LOGI("kernel: initialized retail title save-signature key");
+        } else {
+            LOGW("kernel: XBE certificate lacks a complete title signature key");
+        }
+    }
     // IDE_CHANNEL_OBJECT DeviceQueue.DeviceListHead, XAPI walks it to cancel file I/O
     uint32_t queue = DataAddress(357) + 0x28;
     W32(queue, queue);

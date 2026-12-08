@@ -2,7 +2,7 @@
 
 <a href="https://recomplauncher.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></picture></a>
 
-**Latest release: [v0.3.0 — regional game support](https://github.com/SigneGit/HeroesPort/releases/tag/v0.3.0).** Supports USA, Europe, France, Italy, and Spain.
+**Latest release: [v0.4.0 — Xemu save manager and save compatibility](https://github.com/SigneGit/HeroesPort/releases/tag/v0.4.0).** Supports USA, Europe, France, Italy, and Spain.
 
 **How to play on Windows.** Add the extracted portable release through RecompLauncher's **Settings → Developers → Add a build**. In Easy Setup, select your supported Xbox ISO or the complete extracted folder containing `default.xbe`. Once setup finishes, press **Play**. For standalone play, open `HeroesLauncher.exe` and select your ISO.
 
@@ -88,6 +88,24 @@ The v0.3.0 package includes the PAL startup fix, all five regional RecompLaunche
 Initial preparation can take several minutes. The launcher enables Play only after preparation succeeds. Temporary Windows file locks during the final extraction rename are retried automatically. Once imported, the ISO does not need to remain connected.
 
 Keep the folder together. Extracted files live in `assets/`, generated gameplay code in `Heroes.dll`, saves in `hdd/`, settings in `heroes-settings.toml`, and logs in `logs/`. Close the game and launcher before moving the folder. If preparation fails, check `logs/prepare.log` and retry; existing imports and saves are retained.
+
+## Xemu save manager
+
+Open **Save Manager** in `HeroesLauncher.exe` with Heroes and Xemu closed.
+Browse to a standard Xemu `.qcow2` HDD, and use **Inspect saves** to list the
+Heroes files on both sides. **Import to PC** merges only title `49470013` from
+`E:/UDATA` and `E:/TDATA`, backing up existing PC title directories in
+`save-backups/`. **Export to new HDD** creates a separate QCOW2 image containing
+the PC saves and the remaining original disk contents; select the new image in
+Xemu. The source disk is never modified. Matching files are replaced, while
+other files are retained. No disk-mounting drivers or QEMU tools are required.
+
+The utility supports standard standalone 64 KiB QCOW2 v2/v3 HDDs using the
+retail Xbox partition layout. It rejects compressed images, backing images,
+internal snapshots and unsupported image features. Transfers preserve file bytes;
+retail title signatures are now initialized correctly. Legacy PC saves with valid
+old signatures are migrated at startup with backups; no Xemu import is needed.
+Cross-region save format compatibility still requires testing. Do not distribute HDD images or private saves.
 
 ## Build from source
 

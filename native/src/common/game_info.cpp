@@ -2,6 +2,9 @@
 #include "kernel/kernel.h"
 #include "player_options.h"
 #include "region.h"
+#include "save_migration.h"
+#include "kernel/crypto.h"
+#include "core/log.h"
 void HeroesKeyboardPad(int port,input::Pad& pad);
 
 namespace {
@@ -12,6 +15,16 @@ void Loaded() {
     const uint32_t certificate = kernel::R32(0x00010118);
     kernel::W32(certificate + 0x9c, 1);
     kernel::W32(certificate + 0x1d8, kernel::R32(certificate + 0x1d8) & ~1u);
+    // Do this on normal game startup, independent of the launcher or Xemu.
+    // The image has been verified and mapped before this callback runs.
+    if(kernel::R32(certificate) >= 0xD0) {
+        uint8_t title_key[16];
+        crypto::DeriveTitleSignatureKey(static_cast<const uint8_t*>(kernel::HostPtr(certificate+0xC0)),title_key);
+        const auto hdd=app::ExeDir()/(app::Instance()>1 ? L"hdd"+std::to_wstring(app::Instance()) : L"hdd");
+        const auto result=heroes::MigrateLegacySaves(hdd,app::ExeDir()/L"save-backups",title_key);
+        if(result.migrated) LOGR("heroes: migrated %u legacy PC saves; originals retained in save-backups",result.migrated);
+        if(result.errors) LOGE("heroes: %u legacy save migration errors; original data retained",result.errors);
+    }
 }
 }
 const app::GameInfo app::kGame = {
