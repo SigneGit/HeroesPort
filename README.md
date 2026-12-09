@@ -14,9 +14,12 @@ The project translates a verified Xbox executable into C++ and runs the generate
 
 ## Current status
 
-Intro videos, menus, hero selection, the opening cinematic, and wizard gameplay have been confirmed working, including movement, combat, and spellcasting. Tested crypt gameplay has reached approximately 60 FPS after rendering and frame-pacing fixes.
-
-This is still an experimental port. Full save/load behavior, co-op, physical controller coverage, audio fidelity, and rendering across the entire game need broader testing. Keep the default **60 FPS cap**; higher caps have not been validated against game timing. The optional animation-cadence experiment is not a confirmed 60 FPS animation fix.
+- Intro videos all work
+- cinematics all work
+- All four heroes have been tested and working.
+- Couch Co-op has been tested and working
+- 60fps is maintained throughout tested sections up to Castle Baele.
+- Use the F11 menu for keybindings and controller configurations, or apply cheats.
 
 ## Requirements
 
