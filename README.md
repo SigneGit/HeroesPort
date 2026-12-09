@@ -1,6 +1,6 @@
 # Dungeons & Dragons: Heroes — PC Recompilation
 
-<a href="https://recomplauncher.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></picture></a>
+<a href="https://recomplauncher.com/game/heroesport"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></picture></a>
 
 **Latest release: [v0.4.0 — Xemu save manager and save compatibility](https://github.com/SigneGit/HeroesPort/releases/tag/v0.4.0).** Supports USA, Europe, France, Italy, and Spain.
 
